@@ -1,0 +1,38 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "whoop-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // global_fetch_strictly_public is required by @cloudflare/workers-oauth-provider
+  // to safely support Client ID Metadata Documents (CIMD).
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+
+  // Omit "id" so Wrangler 4+ auto-provisions OAUTH_KV on first `wrangler deploy`
+  // and Cloudflare's Deploy button provisions it automatically.
+  "kv_namespaces": [
+    {
+      "binding": "OAUTH_KV"
+    }
+  ],
+
+  // Single-writer atomic WHOOP refresh token rotation (one instance per whoop_user_id).
+  // Uses `new_sqlite_classes` so it runs on the $0 Cloudflare Workers Free Plan.
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "TOKEN_MANAGER",
+        "class_name": "TokenManager"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["TokenManager"]
+    }
+  ],
+
+  "observability": {
+    "enabled": true
+  }
+}

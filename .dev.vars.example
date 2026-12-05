@@ -1,0 +1,10 @@
+# Required: from your free WHOOP Developer Sandbox app (https://developer.whoop.com/dashboard)
+WHOOP_CLIENT_ID=
+WHOOP_CLIENT_SECRET=
+
+# Optional: set a strong random token if you want static Authorization: Bearer <token> fallback
+# (commented out so the Deploy to Cloudflare wizard only asks for the 2 WHOOP fields)
+# MCP_BEARER_TOKEN=
+
+# Optional: custom 32-byte base64 AES-GCM key (if omitted, derived automatically via HKDF-SHA256 from WHOOP_CLIENT_SECRET)
+# TOKEN_ENCRYPTION_KEY=

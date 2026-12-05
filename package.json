@@ -1,0 +1,35 @@
+{
+  "name": "grok-bot-whoop-connect",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Zero-database, one-click Cloudflare Workers remote MCP server connecting WHOOP API v2 to Grok Bot via Streamable HTTP + OAuth 2.1.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "cloudflare": {
+    "bindings": {
+      "WHOOP_CLIENT_ID": {
+        "description": "Client ID from your free WHOOP Sandbox app at [developer.whoop.com](https://developer.whoop.com/dashboard)."
+      },
+      "WHOOP_CLIENT_SECRET": {
+        "description": "Client Secret from your free WHOOP Sandbox app at [developer.whoop.com](https://developer.whoop.com/dashboard). Also derives AES-256-GCM encryption keys automatically."
+      }
+    }
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "^1.4.0",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.171.0"
+  }
+}
